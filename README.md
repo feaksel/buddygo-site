@@ -1,5 +1,8 @@
 # buddygo.co — 3D ürün sitesi
 
+**Canlı:** https://feaksel.github.io/buddygo-site/
+**Kaynak:** https://github.com/feaksel/buddygo-site
+
 Köpek gezdirme / yatılı bakım / günlük bakım hizmetleri için tek sayfalık ürün sitesi.
 Scroll, sahnedeki köpeğin mahallede yürüyüşünü sürer: kamera yol boyunca ilerler, her bölüm
 yürüyüşün bir anına denk gelir.
