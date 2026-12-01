@@ -303,6 +303,30 @@ export function createWorld(canvas, { reduced = false } = {}) {
   dog.root.position.copy(path.getPointAt(0))
   scene.add(dog.root)
 
+  // soft blob shadow: the mascot must sit on the ground, not float above it
+  const blobShadow = (() => {
+    const s = 128
+    const c = document.createElement('canvas')
+    c.width = c.height = s
+    const ctx = c.getContext('2d')
+    const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2)
+    g.addColorStop(0, 'rgba(0,0,0,0.62)')
+    g.addColorStop(0.5, 'rgba(0,0,0,0.28)')
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, s, s)
+    const tex = new THREE.CanvasTexture(c)
+    tex.colorSpace = THREE.SRGBColorSpace
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 2.1),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+    )
+    mesh.rotation.x = -Math.PI / 2
+    mesh.position.y = 0.035
+    scene.add(mesh)
+    return mesh
+  })()
+
   /* ---------- lights ---------- */
   const hemi = new THREE.HemisphereLight(0xf4efe6, 0x2a3a30, 0.95)
   scene.add(hemi)
@@ -365,19 +389,31 @@ export function createWorld(canvas, { reduced = false } = {}) {
     // deterministic framing: put the camera straight ahead of the dog, look at
     // it, then truck sideways in CAMERA space. Using local X avoids the sign
     // flips that happen when the path curves.
+    const portrait = window.innerWidth < 760
+    const camDist = portrait ? 7.4 : 6.2
     const desired = new THREE.Vector3(
-      dogPos.x + tangent.x * 6.2,
-      2.5,
-      dogPos.z + tangent.z * 6.2
+      dogPos.x + tangent.x * camDist,
+      portrait ? 2.2 : 2.5,
+      dogPos.z + tangent.z * camDist
     )
     camBase.lerp(desired, reduced ? 1 : 0.12)
     camera.position.copy(camBase)
 
-    camTarget.lerp(new THREE.Vector3(dogPos.x, 1.65, dogPos.z), reduced ? 1 : 0.14)
+    // portrait: aim higher so the dog drops into the lower half, clear of the copy
+    const aimY = portrait ? 2.5 : 1.65
+    camTarget.lerp(new THREE.Vector3(dogPos.x, aimY, dogPos.z), reduced ? 1 : 0.14)
     camera.lookAt(camTarget)
-    camera.translateX(-1.85) // subject lands right of centre, text owns the left
+
+    // Truck must come from the frustum, not a constant: the same world-space
+    // shift throws the subject off screen as the viewport narrows.
+    const targetNdcX = portrait ? 0 : 0.42
+    const vFov = THREE.MathUtils.degToRad(camera.fov)
+    const truck = targetNdcX * camDist * Math.tan(vFov / 2) * camera.aspect
+    camera.translateX(-truck)
 
     rim.position.set(dogPos.x, 2.2, dogPos.z)
+    blobShadow.position.set(dogPos.x, 0.035, dogPos.z)
+    blobShadow.rotation.z = dog.root.rotation.y
     // key light from the camera's side so the face gets a catchlight
     spot.position.set(dogPos.x + tangent.x * 2.6, 6.2, dogPos.z + tangent.z * 2.6)
     spotTarget.position.set(dogPos.x, 0.7, dogPos.z)

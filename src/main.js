@@ -121,6 +121,23 @@ ScrollTrigger.create({
 })
 
 /* ------------------------------------------------------------------
+   mobile sticky CTA
+------------------------------------------------------------------ */
+const mobileCta = document.querySelector('.mobile-cta')
+if (mobileCta) {
+  ScrollTrigger.create({
+    trigger: '#hero',
+    start: 'bottom 80%',
+    onEnter: () => mobileCta.classList.add('is-on'),
+    onLeaveBack: () => mobileCta.classList.remove('is-on'),
+  })
+  mobileCta.addEventListener('click', (e) => {
+    e.preventDefault()
+    lenis.scrollTo('#app', { duration: 1.6 })
+  })
+}
+
+/* ------------------------------------------------------------------
    dot navigation
 ------------------------------------------------------------------ */
 const dots = [...document.querySelectorAll('.dots button')]

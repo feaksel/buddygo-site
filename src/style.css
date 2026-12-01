@@ -193,7 +193,13 @@ body::after {
   font-size: 12.5px;
   letter-spacing: 0.02em;
   color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
 }
+.trust__part { white-space: nowrap; }
+.trust__stores { opacity: 0.75; }
 .trust .stars { color: var(--orange); margin-right: 6px; letter-spacing: 0.12em; }
 
 /* short viewports: keep the hero inside one screen */
@@ -541,6 +547,71 @@ main { position: relative; z-index: 2; }
   .card { padding: 24px 20px 26px; }
   .card h3 { font-size: 17px; }
   .card p { font-size: 13.5px; }
+}
+
+/* ---------- mobile pass ---------- */
+.mobile-cta { display: none; }
+
+@media (max-width: 760px) {
+  .hero {
+    align-items: start;
+    justify-items: start;
+    min-height: 94svh;
+    padding: 100px var(--pad) 42svh;
+  }
+  .hero__inner { max-width: 100%; }
+  .display { font-size: clamp(2.3rem, 10.4vw, 3.4rem); line-height: 0.99; letter-spacing: -0.035em; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.16em; margin-bottom: 14px; }
+  .hero .lede { font-size: 14.5px; line-height: 1.6; margin-top: 16px; max-width: 36ch; }
+  .hero__cta { margin-top: 22px; gap: 10px; }
+  .hero__cta .btn { flex: 1 1 100%; justify-content: center; min-height: 52px; }
+  .trust { font-size: 11.5px; margin-top: 16px; }
+  .scrollcue { display: none; }
+
+  .topbar { padding: 13px var(--pad); gap: 10px; }
+  .topbar__nav { display: none; }
+  .brand__word { font-size: 15px; }
+  .brand__mark { width: 27px; height: 27px; font-size: 15px; }
+  .topbar .btn { padding: 11px 15px; font-size: 12.5px; }
+
+  .section { padding: 70px 0; }
+  .num { font-size: 11px; margin-bottom: 12px; }
+  .sec-head { margin-bottom: 26px; }
+  .h2 { font-size: clamp(1.75rem, 7.8vw, 2.5rem); }
+  .sec-sub { font-size: 14.5px; }
+  .cards { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 22px 20px; }
+  .card__ico { font-size: 22px; margin-bottom: 14px; }
+  .steps { gap: 24px; }
+  .step h3 { margin: 12px 0 8px; }
+  .glist li { padding: 18px 0; }
+  .quote { padding: 22px 20px; }
+  .display--sm { font-size: clamp(2rem, 8.6vw, 2.8rem); }
+  .section--cta { padding-bottom: 104px; }
+
+  /* thumb-sized CTA that follows the thumb */
+  .mobile-cta {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #140a04;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 14px 34px rgba(242, 110, 33, 0.3);
+    transform: translateY(140%);
+    transition: transform 0.45s var(--ease);
+  }
+  .mobile-cta.is-on { transform: translateY(0); }
 }
 
 /* ---------- reduced motion ---------- */
